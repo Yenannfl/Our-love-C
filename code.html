@@ -1,0 +1,844 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>严振辉 & 管彤 — 520 天快乐</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Liu+Jian+Mao+Cao&family=ZCOOL+XiaoWei&family=Noto+Serif+SC:wght@200;300;400;600;700&family=Playfair+Display:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500&family=DM+Mono:ital,wght@0,300;0,400;1,300&family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400&display=swap" rel="stylesheet">
+
+    <style>
+        /* ============================================
+           变量
+           ============================================ */
+        :root {
+            --bg:           #faf7f2;
+            --bg-warm:      #f5efe7;
+            --bg-rose:      #fdf2f2;
+            --bg-cream:     #fef9f3;
+            --bg-deep:      #2a1f1f;
+            --bg-deep2:     #1e1616;
+            --surface:      #ffffff;
+            --accent:       #c4727f;
+            --accent-dark:  #a85566;
+            --accent-light: #e8b4bc;
+            --accent-soft:  #f5dce0;
+            --gold:         #c9a96e;
+            --gold-light:   #e8d5a8;
+            --gold-soft:    #f5ebd6;
+            --text:         #2d2424;
+            --text-muted:   #8b7d7d;
+            --text-light:   #c4b5b5;
+            --border:       #e8ddd4;
+            --border-light: #f0e8df;
+            --font-display:  'ZCOOL XiaoWei', 'Noto Serif SC', serif;
+            --font-body:     'Noto Serif SC', 'Cormorant Garamond', serif;
+            --font-hand:     'Liu Jian Mao Cao', cursive;
+            --font-en:       'Playfair Display', 'Cormorant Garamond', serif;
+            --font-mono:     'DM Mono', monospace;
+            --radius:    20px;
+            --radius-lg: 30px;
+            --radius-sm: 12px;
+            --shadow:    0 4px 30px rgba(100,60,60,.06);
+            --shadow-lg: 0 12px 50px rgba(100,60,60,.1);
+            --shadow-xl: 0 20px 80px rgba(100,60,60,.12);
+            --container: 1340px;
+            --gutter:    clamp(24px,5vw,80px);
+        }
+
+        *,*::before,*::after{margin:0;padding:0;box-sizing:border-box}
+        html{scroll-behavior:smooth;-webkit-font-smoothing:antialiased}
+        body{font-family:var(--font-body);background:var(--bg);color:var(--text);line-height:1.8;overflow-x:hidden;font-weight:300}
+        a{color:inherit;text-decoration:none}
+        img{display:block;max-width:100%}
+        button{cursor:pointer;font-family:inherit}
+        .container{max-width:var(--container);margin:0 auto;padding:0 var(--gutter)}
+
+        /* 滚动入场 */
+        .reveal{opacity:0;transform:translateY(50px);transition:opacity 1s cubic-bezier(.16,1,.3,1),transform 1s cubic-bezier(.16,1,.3,1)}
+        .reveal.visible{opacity:1;transform:translateY(0)}
+        .reveal-left{opacity:0;transform:translateX(-50px);transition:opacity 1s cubic-bezier(.16,1,.3,1),transform 1s cubic-bezier(.16,1,.3,1)}
+        .reveal-left.visible{opacity:1;transform:translateX(0)}
+        .reveal-right{opacity:0;transform:translateX(50px);transition:opacity 1s cubic-bezier(.16,1,.3,1),transform 1s cubic-bezier(.16,1,.3,1)}
+        .reveal-right.visible{opacity:1;transform:translateX(0)}
+        .reveal-scale{opacity:0;transform:scale(.9);transition:opacity 1s cubic-bezier(.16,1,.3,1),transform 1s cubic-bezier(.16,1,.3,1)}
+        .reveal-scale.visible{opacity:1;transform:scale(1)}
+        .d1{transition-delay:.1s}.d2{transition-delay:.2s}.d3{transition-delay:.3s}.d4{transition-delay:.4s}.d5{transition-delay:.5s}.d6{transition-delay:.6s}
+
+        /* ============================================
+           导航
+           ============================================ */
+        .nav{position:fixed;top:0;left:0;width:100%;z-index:1000;padding:20px 0;transition:all .5s ease}
+        .nav.scrolled{background:rgba(250,247,242,.88);backdrop-filter:blur(24px);-webkit-backdrop-filter:blur(24px);padding:14px 0;box-shadow:0 1px 0 var(--border)}
+        .nav .container{display:flex;justify-content:space-between;align-items:center}
+        .nav-logo{font-family:var(--font-hand);font-size:1.5rem;color:var(--accent);letter-spacing:.05em}
+        .nav-links{display:flex;gap:28px;list-style:none}
+        .nav-links a{font-family:var(--font-mono);font-size:.74rem;color:var(--text-muted);letter-spacing:.08em;position:relative;padding:4px 0;transition:color .3s ease}
+        .nav-links a::after{content:'';position:absolute;bottom:0;left:0;width:0;height:1.5px;background:var(--accent);transition:width .3s ease}
+        .nav-links a:hover{color:var(--accent)}
+        .nav-links a:hover::after{width:100%}
+        .menu-btn{display:none;flex-direction:column;gap:5px;background:none;border:none;padding:4px}
+        .menu-btn span{display:block;width:22px;height:2px;background:var(--accent);border-radius:2px;transition:all .3s ease}
+        .menu-btn.active span:nth-child(1){transform:translateY(7px) rotate(45deg)}
+        .menu-btn.active span:nth-child(2){opacity:0}
+        .menu-btn.active span:nth-child(3){transform:translateY(-7px) rotate(-45deg)}
+
+        /* ============================================
+           HERO
+           ============================================ */
+        .hero{position:relative;min-height:100vh;display:flex;align-items:center;justify-content:center;text-align:center;overflow:hidden;background:linear-gradient(160deg,#fdf4f4 0%,#fce8e8 18%,#faf0e6 40%,#f7ebe0 60%,#f3e4d5 80%,#ede0d4 100%)}
+        .hero::before{content:'';position:absolute;top:-10%;right:-5%;width:700px;height:700px;border-radius:50%;background:radial-gradient(circle,rgba(196,114,127,.12) 0%,transparent 70%);animation:breathe 8s ease-in-out infinite}
+        .hero::after{content:'';position:absolute;bottom:-15%;left:-8%;width:600px;height:600px;border-radius:50%;background:radial-gradient(circle,rgba(201,169,110,.1) 0%,transparent 70%);animation:breathe 10s ease-in-out infinite reverse}
+        @keyframes breathe{0%,100%{transform:scale(1);opacity:.8}50%{transform:scale(1.15);opacity:1}}
+
+        .petals-container{position:fixed;top:0;left:0;width:100%;height:100%;pointer-events:none;z-index:10;overflow:hidden}
+        .petal{position:absolute;top:-20px;border-radius:80% 0 55% 50%/55% 0 80% 50%;opacity:0;pointer-events:none;will-change:transform}
+        @keyframes petalFall{0%{opacity:0;transform:translateX(0) translateY(0) rotate(0deg) scale(.8)}10%{opacity:.65}90%{opacity:.4}100%{opacity:0;transform:translateX(var(--drift)) translateY(110vh) rotate(var(--spin)) scale(.3)}}
+
+        .hero-deco-line{position:absolute;z-index:2;opacity:.15}
+        .hero-deco-line.left{left:60px;top:50%;transform:translateY(-50%);width:1px;height:200px;background:linear-gradient(to bottom,transparent,var(--accent),transparent);animation:decoFade 3s ease infinite}
+        .hero-deco-line.right{right:60px;top:50%;transform:translateY(-50%);width:1px;height:200px;background:linear-gradient(to bottom,transparent,var(--gold),transparent);animation:decoFade 3s 1.5s ease infinite}
+        @keyframes decoFade{0%,100%{opacity:.1;height:200px}50%{opacity:.3;height:260px}}
+
+        .hero-content{position:relative;z-index:5;padding:0 20px}
+        .hero-ring{width:160px;height:160px;margin:0 auto 36px;border-radius:50%;position:relative;border:1.5px solid var(--accent-light);display:flex;align-items:center;justify-content:center;animation:ringRotate 20s linear infinite}
+        .hero-ring::before{content:'♥';font-size:2.4rem;color:var(--accent);animation:ringRotate 20s linear infinite reverse}
+        .hero-ring .ring-orbit{position:absolute;width:10px;height:10px;background:var(--accent);border-radius:50%;top:-5px;left:50%;transform:translateX(-50%)}
+        .hero-ring .ring-orbit2{position:absolute;width:7px;height:7px;background:var(--gold);border-radius:50%;bottom:-4px;left:50%;transform:translateX(-50%)}
+        @keyframes ringRotate{to{transform:rotate(360deg)}}
+
+        .hero-date{font-family:var(--font-mono);font-size:.82rem;color:var(--gold);letter-spacing:.25em;margin-bottom:24px;opacity:0;animation:fadeUp 1s .3s ease forwards}
+        .hero-names{font-family:var(--font-display);font-size:clamp(1.8rem,4vw,2.6rem);font-weight:400;letter-spacing:.15em;color:var(--text);margin-bottom:8px;opacity:0;animation:fadeUp 1s .5s ease forwards}
+        .hero-amp{font-family:var(--font-en);font-style:italic;color:var(--accent);margin:0 12px;font-size:1.4em}
+        .hero-title{font-family:var(--font-display);font-size:clamp(2.8rem,7vw,5.5rem);font-weight:400;line-height:1.2;letter-spacing:.1em;color:var(--text);margin-bottom:12px;opacity:0;animation:fadeUp 1s .7s ease forwards}
+        .hero-subtitle{font-family:var(--font-hand);font-size:clamp(1.8rem,4.5vw,3.2rem);color:var(--accent);margin-bottom:40px;opacity:0;animation:fadeUp 1s .9s ease forwards}
+        .hero-poem{font-family:var(--font-body);font-size:1rem;color:var(--text-muted);font-weight:200;letter-spacing:.2em;line-height:2.4;opacity:0;animation:fadeUp 1s 1.1s ease forwards}
+        .hero-520-badge{display:inline-block;margin-top:28px;padding:10px 32px;border-radius:100px;background:rgba(196,114,127,.1);border:1px solid var(--accent-light);font-family:var(--font-en);font-size:1rem;color:var(--accent);letter-spacing:.1em;opacity:0;animation:fadeUp 1s 1.3s ease forwards}
+        .hero-520-badge span{font-family:var(--font-hand);font-size:1.3em;margin:0 4px}
+        .hero-scroll{position:absolute;bottom:48px;left:50%;transform:translateX(-50%);z-index:5;display:flex;flex-direction:column;align-items:center;gap:10px;opacity:0;animation:fadeUp 1s 1.6s ease forwards}
+        .hero-scroll span{font-family:var(--font-mono);font-size:.62rem;color:var(--text-light);letter-spacing:.2em;writing-mode:vertical-rl}
+        .scroll-line{width:1px;height:48px;background:var(--accent-light);position:relative;overflow:hidden}
+        .scroll-line::after{content:'';position:absolute;top:-100%;left:0;width:100%;height:100%;background:var(--accent);animation:scrollDown 2.2s ease infinite}
+        @keyframes scrollDown{0%{top:-100%}100%{top:100%}}
+        @keyframes fadeUp{from{opacity:0;transform:translateY(30px)}to{opacity:1;transform:translateY(0)}}
+
+        /* 段落标题 */
+        .section{padding:120px 0;position:relative}
+        .section-label{font-family:var(--font-mono);font-size:.72rem;color:var(--gold);letter-spacing:.25em;text-transform:uppercase;margin-bottom:16px}
+        .section-title{font-family:var(--font-display);font-size:clamp(2rem,4vw,3rem);font-weight:400;letter-spacing:.08em;line-height:1.35;margin-bottom:16px}
+        .section-desc{font-size:.95rem;color:var(--text-muted);font-weight:200;max-width:520px;line-height:2}
+        .section-header{margin-bottom:72px}
+        .divider{width:48px;height:2px;margin:20px 0;background:linear-gradient(90deg,var(--accent),var(--gold));border-radius:2px}
+
+        /* ============================================
+           宣言
+           ============================================ */
+        .manifesto{padding:100px 0;text-align:center;background:linear-gradient(to bottom,var(--bg),var(--bg-warm))}
+        .manifesto-text{font-family:var(--font-display);font-size:clamp(1.3rem,3vw,2rem);font-weight:300;letter-spacing:.1em;color:var(--text-muted);line-height:2.2;max-width:800px;margin:0 auto}
+        .manifesto-text em{font-family:var(--font-hand);font-size:1.4em;color:var(--accent);font-style:normal}
+        .manifesto-sign{margin-top:40px;font-family:var(--font-hand);font-size:1.6rem;color:var(--accent-light)}
+
+        /* ============================================
+           故事时间线
+           ============================================ */
+        .story-section{background:var(--bg)}
+        .story-list{position:relative}
+        .story-list::before{content:'';position:absolute;top:0;left:50%;transform:translateX(-50%);width:1px;height:100%;background:linear-gradient(to bottom,transparent,var(--accent-light) 8%,var(--accent-light) 92%,transparent)}
+        .story-item{display:grid;grid-template-columns:1fr 70px 1fr;align-items:center;margin-bottom:80px;position:relative}
+        .story-item:last-child{margin-bottom:0}
+        .story-dot{display:flex;justify-content:center;align-items:center;position:relative;z-index:2}
+        .story-dot-inner{width:16px;height:16px;border-radius:50%;background:var(--bg);border:3px solid var(--accent);transition:transform .3s ease,background .3s ease}
+        .story-item:hover .story-dot-inner{transform:scale(1.4);background:var(--accent)}
+        .story-card{background:var(--surface);border-radius:var(--radius);padding:36px;box-shadow:var(--shadow);border:1px solid var(--border);transition:transform .4s ease,box-shadow .4s ease;position:relative;overflow:hidden}
+        .story-card::after{content:'';position:absolute;top:0;left:0;width:100%;height:3px;background:linear-gradient(90deg,var(--accent-soft),var(--gold-soft));opacity:0;transition:opacity .4s ease}
+        .story-card:hover{transform:translateY(-5px);box-shadow:var(--shadow-lg)}
+        .story-card:hover::after{opacity:1}
+        .story-item:nth-child(odd) .story-card{grid-column:1;grid-row:1}
+        .story-item:nth-child(odd) .story-dot{grid-column:2;grid-row:1}
+        .story-item:nth-child(odd) .story-space{grid-column:3;grid-row:1}
+        .story-item:nth-child(even) .story-space{grid-column:1;grid-row:1}
+        .story-item:nth-child(even) .story-dot{grid-column:2;grid-row:1}
+        .story-item:nth-child(even) .story-card{grid-column:3;grid-row:1}
+        .story-season{font-family:var(--font-en);font-style:italic;font-size:.82rem;color:var(--gold);letter-spacing:.08em;margin-bottom:6px}
+        .story-date{font-family:var(--font-mono);font-size:.72rem;color:var(--accent);letter-spacing:.12em;margin-bottom:12px}
+        .story-title{font-family:var(--font-display);font-size:1.25rem;font-weight:400;letter-spacing:.06em;margin-bottom:12px}
+        .story-text{font-size:.88rem;color:var(--text-muted);font-weight:200;line-height:2}
+        .story-emoji{font-size:1.8rem;margin-bottom:16px;display:block}
+        .story-img{width:100%;height:180px;border-radius:var(--radius-sm);margin-bottom:20px;position:relative;overflow:hidden}
+        .story-img .img-placeholder{width:100%;height:100%;display:flex;align-items:center;justify-content:center;font-size:3rem;opacity:.18}
+        .story-img.img-1{background:linear-gradient(135deg,#fde2e4,#fad2cf,#f6c2a0)}
+        .story-img.img-2{background:linear-gradient(135deg,#d4e7db,#b5d5c5,#93c5b0)}
+        .story-img.img-3{background:linear-gradient(135deg,#e2d1f9,#c9b8e8,#b5a1d8)}
+        .story-img.img-4{background:linear-gradient(135deg,#fce4c5,#f0d4a8,#e8c48c)}
+        .story-img.img-5{background:linear-gradient(135deg,#c5daf0,#a8c8e8,#8cb8d8)}
+        .story-img.img-6{background:linear-gradient(135deg,#f9d4d4,#f0b8b8,#e8a0a0)}
+        .story-img.img-7{background:linear-gradient(135deg,#e0d5c1,#cfc2aa,#bfaf93)}
+        .story-img.img-8{background:linear-gradient(135deg,#d5e8e0,#b8d8cc,#9bc8b8)}
+        .story-img.img-9{background:linear-gradient(135deg,#f5e0f0,#e8c8e0,#dbb0d0)}
+
+        /* ============================================
+           照片画廊
+           ============================================ */
+        .gallery-section{background:var(--bg-warm)}
+        .gallery-tabs{display:flex;gap:12px;margin-bottom:40px;flex-wrap:wrap}
+        .gallery-tab{padding:10px 24px;border-radius:100px;border:1.5px solid var(--border);background:transparent;font-family:var(--font-mono);font-size:.78rem;color:var(--text-muted);letter-spacing:.06em;transition:all .3s ease}
+        .gallery-tab:hover,.gallery-tab.active{border-color:var(--accent);color:var(--accent);background:var(--accent-soft)}
+        .gallery-grid{display:grid;grid-template-columns:repeat(4,1fr);grid-auto-rows:240px;gap:16px}
+        .gallery-item{position:relative;border-radius:var(--radius-sm);overflow:hidden;cursor:pointer;transition:transform .5s cubic-bezier(.16,1,.3,1),box-shadow .5s ease}
+        .gallery-item:hover{transform:translateY(-5px) scale(1.01);box-shadow:var(--shadow-xl)}
+        .gallery-item.tall{grid-row:span 2}
+        .gallery-item.wide{grid-column:span 2}
+        .gallery-img{width:100%;height:100%;transition:transform .6s ease}
+        .gallery-item:hover .gallery-img{transform:scale(1.08)}
+        .gallery-overlay{position:absolute;inset:0;background:linear-gradient(to top,rgba(42,31,31,.7) 0%,transparent 50%);display:flex;flex-direction:column;justify-content:flex-end;padding:24px;opacity:0;transition:opacity .4s ease}
+        .gallery-item:hover .gallery-overlay{opacity:1}
+        .gallery-caption{font-family:var(--font-hand);font-size:1.2rem;color:#fff}
+        .gallery-date-sm{font-family:var(--font-mono);font-size:.68rem;color:rgba(255,255,255,.6);margin-top:6px;letter-spacing:.08em}
+        .g1{background:linear-gradient(135deg,#fde2e4,#fad2cf)}.g2{background:linear-gradient(135deg,#d4e7db,#b5d5c5)}.g3{background:linear-gradient(135deg,#e2d1f9,#c9b8e8)}.g4{background:linear-gradient(135deg,#fce4c5,#f0d4a8)}.g5{background:linear-gradient(135deg,#c5daf0,#a8c8e8)}.g6{background:linear-gradient(135deg,#f9d4d4,#f0b8b8)}.g7{background:linear-gradient(135deg,#e0d5c1,#cfc2aa)}.g8{background:linear-gradient(135deg,#d5e8e0,#b8d8cc)}.g9{background:linear-gradient(135deg,#f5e6d3,#e8d4be)}.g10{background:linear-gradient(135deg,#dcc8e0,#c4aed0)}.g11{background:linear-gradient(135deg,#c8e0d8,#aed0c4)}.g12{background:linear-gradient(135deg,#e8dcc5,#d8c8a8)}.g13{background:linear-gradient(135deg,#f0d4d8,#e0b8c0)}.g14{background:linear-gradient(135deg,#d0e0f0,#b8d0e8)}
+        .gallery-img .ph{width:100%;height:100%;display:flex;align-items:center;justify-content:center;font-size:2.4rem;opacity:.18}
+
+        /* ============================================
+           计数器
+           ============================================ */
+        .counter-section{background:var(--bg-deep);color:var(--bg);text-align:center;padding:120px 0;position:relative;overflow:hidden}
+        .counter-section::before{content:'';position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);width:700px;height:700px;border-radius:50%;background:radial-gradient(circle,rgba(196,114,127,.06) 0%,transparent 70%)}
+        .counter-section::after{content:'';position:absolute;top:20%;right:10%;width:300px;height:300px;border-radius:50%;background:radial-gradient(circle,rgba(201,169,110,.04) 0%,transparent 70%)}
+        .counter-section .section-label{color:var(--gold-light)}
+        .counter-section .section-title{color:var(--bg);margin-bottom:16px}
+        .counter-section .section-desc{color:rgba(250,247,242,.4);margin:0 auto 60px;text-align:center}
+        .counter-grid{display:flex;justify-content:center;gap:24px;flex-wrap:wrap;position:relative;z-index:2}
+        .counter-item{text-align:center;min-width:130px;background:rgba(255,255,255,.03);border:1px solid rgba(255,255,255,.06);border-radius:var(--radius);padding:36px 28px;transition:background .3s ease,border-color .3s ease}
+        .counter-item:hover{background:rgba(255,255,255,.06);border-color:rgba(255,255,255,.1)}
+        .counter-number{font-family:var(--font-en);font-size:clamp(2.6rem,5vw,4.2rem);font-weight:600;color:var(--accent-light);line-height:1;margin-bottom:10px;letter-spacing:-.02em}
+        .counter-unit{font-family:var(--font-mono);font-size:.72rem;color:rgba(250,247,242,.35);letter-spacing:.15em;text-transform:uppercase}
+        .counter-sep{font-family:var(--font-en);font-size:2.2rem;color:rgba(250,247,242,.1);align-self:center;margin-top:20px}
+        .counter-quote{margin-top:60px;font-family:var(--font-hand);font-size:1.5rem;color:rgba(250,247,242,.35);letter-spacing:.08em;position:relative;z-index:2}
+        .counter-520-note{margin-top:20px;padding:14px 36px;display:inline-block;border-radius:100px;background:rgba(196,114,127,.12);border:1px solid rgba(196,114,127,.2);font-family:var(--font-mono);font-size:.8rem;color:var(--accent-light);letter-spacing:.08em;position:relative;z-index:2}
+
+        /* ============================================
+           重要日子
+           ============================================ */
+        .dates-section{background:var(--bg-cream)}
+        .dates-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:24px}
+        .date-card{background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);padding:32px;transition:transform .3s ease,box-shadow .3s ease;position:relative;overflow:hidden}
+        .date-card:hover{transform:translateY(-4px);box-shadow:var(--shadow-lg)}
+        .date-card::before{content:'';position:absolute;top:0;left:0;width:4px;height:100%}
+        .date-card:nth-child(1)::before{background:var(--accent)}
+        .date-card:nth-child(2)::before{background:var(--gold)}
+        .date-card:nth-child(3)::before{background:#b5a1d8}
+        .date-card:nth-child(4)::before{background:#93c5b0}
+        .date-card:nth-child(5)::before{background:#a8c8e8}
+        .date-card:nth-child(6)::before{background:#f0b8b8}
+        .date-emoji{font-size:2rem;margin-bottom:16px;display:block}
+        .date-name{font-family:var(--font-display);font-size:1.1rem;letter-spacing:.06em;margin-bottom:6px}
+        .date-day{font-family:var(--font-mono);font-size:.78rem;color:var(--accent);letter-spacing:.08em;margin-bottom:12px}
+        .date-note{font-size:.85rem;color:var(--text-muted);font-weight:200;line-height:1.8}
+
+        /* ============================================
+           喜欢你的理由
+           ============================================ */
+        .reasons-section{background:var(--bg)}
+        .reasons-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:20px}
+        .reason-card{background:var(--surface);border:1px solid var(--border);border-radius:var(--radius-sm);padding:28px 24px;display:flex;gap:16px;align-items:flex-start;transition:transform .3s ease,box-shadow .3s ease,border-color .3s ease}
+        .reason-card:hover{transform:translateY(-3px);box-shadow:var(--shadow);border-color:var(--accent-light)}
+        .reason-num{font-family:var(--font-en);font-size:2rem;font-weight:300;color:var(--accent-light);line-height:1;min-width:40px;opacity:.5}
+        .reason-content{flex:1}
+        .reason-title{font-family:var(--font-display);font-size:1rem;letter-spacing:.04em;margin-bottom:6px}
+        .reason-text{font-size:.85rem;color:var(--text-muted);font-weight:200;line-height:1.8}
+
+        /* ============================================
+           情书
+           ============================================ */
+        .letter-section{background:var(--bg-rose)}
+        .letter-wrapper{display:grid;grid-template-columns:1fr 1fr;gap:40px;align-items:start}
+        .letter-card{background:var(--surface);border-radius:var(--radius);padding:52px 44px;box-shadow:var(--shadow);border:1px solid var(--border);position:relative;overflow:hidden;transition:transform .4s ease}
+        .letter-card:hover{transform:translateY(-4px)}
+        .letter-card::before{content:'';position:absolute;top:0;left:0;width:100%;height:4px}
+        .letter-from-him::before{background:linear-gradient(90deg,var(--accent),var(--gold))}
+        .letter-from-her::before{background:linear-gradient(90deg,var(--gold),var(--accent))}
+        .letter-card::after{content:'';position:absolute;bottom:0;right:0;width:120px;height:120px;border-radius:120px 0 0 0;opacity:.03}
+        .letter-from-him::after{background:var(--accent)}
+        .letter-from-her::after{background:var(--gold)}
+        .letter-seal{width:52px;height:52px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:1.4rem;margin-bottom:28px}
+        .letter-from-him .letter-seal{background:var(--accent-soft)}
+        .letter-from-her .letter-seal{background:var(--gold-soft)}
+        .letter-to{font-family:var(--font-mono);font-size:.72rem;color:var(--text-light);letter-spacing:.15em;margin-bottom:24px}
+        .letter-body{font-family:var(--font-hand);font-size:1.35rem;line-height:2.2;color:var(--text);letter-spacing:.04em}
+        .letter-sign{margin-top:36px;text-align:right;font-family:var(--font-hand);font-size:1.15rem;color:var(--accent)}
+
+        /* ============================================
+           歌单
+           ============================================ */
+        .playlist-section{background:var(--bg-deep2);color:var(--bg)}
+        .playlist-section .section-label{color:var(--gold-light)}
+        .playlist-section .section-title{color:var(--bg)}
+        .playlist-section .section-desc{color:rgba(250,247,242,.4)}
+        .playlist-grid{display:grid;grid-template-columns:1fr 1fr;gap:20px}
+        .song-card{display:flex;align-items:center;gap:20px;padding:20px 24px;background:rgba(255,255,255,.03);border:1px solid rgba(255,255,255,.06);border-radius:var(--radius-sm);transition:background .3s ease,border-color .3s ease,transform .3s ease;cursor:pointer}
+        .song-card:hover{background:rgba(255,255,255,.07);border-color:rgba(255,255,255,.12);transform:translateY(-2px)}
+        .song-num{font-family:var(--font-en);font-size:1.6rem;font-weight:300;color:rgba(250,247,242,.12);min-width:36px}
+        .song-cover{width:52px;height:52px;min-width:52px;border-radius:10px;overflow:hidden;display:flex;align-items:center;justify-content:center;font-size:1.4rem}
+        .song-cover.sc1{background:linear-gradient(135deg,#fde2e4,#fad2cf)}.song-cover.sc2{background:linear-gradient(135deg,#d4e7db,#b5d5c5)}.song-cover.sc3{background:linear-gradient(135deg,#e2d1f9,#c9b8e8)}.song-cover.sc4{background:linear-gradient(135deg,#fce4c5,#f0d4a8)}.song-cover.sc5{background:linear-gradient(135deg,#c5daf0,#a8c8e8)}.song-cover.sc6{background:linear-gradient(135deg,#f9d4d4,#f0b8b8)}.song-cover.sc7{background:linear-gradient(135deg,#e0d5c1,#cfc2aa)}.song-cover.sc8{background:linear-gradient(135deg,#d5e8e0,#b8d8cc)}.song-cover.sc9{background:linear-gradient(135deg,#f5e0f0,#e8c8e0)}.song-cover.sc10{background:linear-gradient(135deg,#e8dcc5,#d8c8a8)}
+        .song-info{flex:1;min-width:0}
+        .song-name{font-family:var(--font-body);font-size:.95rem;font-weight:400;color:var(--bg);margin-bottom:4px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+        .song-artist{font-family:var(--font-mono);font-size:.7rem;color:rgba(250,247,242,.3);letter-spacing:.04em}
+        .song-note{font-family:var(--font-hand);font-size:.88rem;color:var(--accent-light);margin-top:4px;opacity:.6}
+
+        /* ============================================
+           心愿
+           ============================================ */
+        .wishes-section{background:var(--bg)}
+        .wishes-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:20px}
+        .wish-card{background:var(--surface);border:1px solid var(--border);border-radius:var(--radius-sm);padding:26px;display:flex;align-items:flex-start;gap:16px;transition:transform .3s ease,box-shadow .3s ease,border-color .3s ease,background .3s ease;cursor:pointer;user-select:none}
+        .wish-card:hover{transform:translateY(-3px);box-shadow:var(--shadow);border-color:var(--accent-light)}
+        .wish-card.done{background:var(--bg-rose);border-color:var(--accent-light)}
+        .wish-card.done .wish-check{background:var(--accent);border-color:var(--accent)}
+        .wish-card.done .wish-check::after{opacity:1}
+        .wish-card.done .wish-text{text-decoration:line-through;color:var(--text-light)}
+        .wish-check{width:26px;height:26px;min-width:26px;border-radius:50%;border:2px solid var(--border);position:relative;transition:all .3s ease;margin-top:2px}
+        .wish-check::after{content:'♥';position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);font-size:.7rem;color:#fff;opacity:0;transition:opacity .3s ease}
+        .wish-text{font-size:.92rem;font-weight:300;transition:all .3s ease}
+        .wish-emoji{font-size:1.2rem}
+
+        /* ============================================
+           尾声
+           ============================================ */
+        .ending-section{text-align:center;padding:140px 0 100px;background:linear-gradient(to bottom,var(--bg),var(--bg-warm));position:relative;overflow:hidden}
+        .ending-section::before{content:'';position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);width:500px;height:500px;border-radius:50%;background:radial-gradient(circle,rgba(196,114,127,.06) 0%,transparent 70%)}
+        .ending-heart{font-size:3.5rem;margin-bottom:32px;animation:heartbeat 1.5s ease infinite;position:relative;z-index:2}
+        @keyframes heartbeat{0%,100%{transform:scale(1)}15%{transform:scale(1.18)}30%{transform:scale(1)}45%{transform:scale(1.1)}60%{transform:scale(1)}}
+        .ending-names{font-family:var(--font-display);font-size:clamp(1.8rem,3.5vw,2.8rem);font-weight:400;letter-spacing:.12em;margin-bottom:16px;position:relative;z-index:2}
+        .ending-title{font-family:var(--font-hand);font-size:clamp(1.2rem,2.5vw,1.8rem);color:var(--accent);margin-bottom:16px;letter-spacing:.06em;position:relative;z-index:2}
+        .ending-text{font-size:.95rem;color:var(--text-muted);font-weight:200;letter-spacing:.1em;position:relative;z-index:2}
+        .ending-poem{margin-top:50px;font-family:var(--font-body);font-size:.88rem;color:var(--text-light);font-weight:200;letter-spacing:.15em;line-height:2.6;position:relative;z-index:2}
+
+        .footer{padding:40px 0;text-align:center;font-family:var(--font-mono);font-size:.72rem;color:var(--text-light);letter-spacing:.08em;background:var(--bg-warm)}
+
+        .back-to-top{position:fixed;bottom:30px;right:30px;width:46px;height:46px;border-radius:50%;background:var(--surface);border:1px solid var(--border);display:flex;align-items:center;justify-content:center;opacity:0;visibility:hidden;transform:translateY(10px);transition:all .3s ease;box-shadow:var(--shadow);z-index:100}
+        .back-to-top.show{opacity:1;visibility:visible;transform:translateY(0)}
+        .back-to-top:hover{background:var(--accent);border-color:var(--accent)}
+        .back-to-top:hover svg{stroke:#fff}
+        .back-to-top svg{width:18px;height:18px;stroke:var(--text-muted);transition:stroke .3s ease}
+
+        ::-webkit-scrollbar{width:6px}
+        ::-webkit-scrollbar-track{background:var(--bg)}
+        ::-webkit-scrollbar-thumb{background:var(--accent-light);border-radius:100px}
+        ::-webkit-scrollbar-thumb:hover{background:var(--accent)}
+
+        /* 响应式 */
+        @media(max-width:1024px){
+            .gallery-grid{grid-template-columns:repeat(3,1fr)}
+            .playlist-grid{grid-template-columns:1fr}
+            .letter-wrapper{grid-template-columns:1fr}
+        }
+        @media(max-width:960px){
+            .story-list::before{left:20px}
+            .story-item{grid-template-columns:40px 1fr;gap:0}
+            .story-item:nth-child(odd) .story-card,.story-item:nth-child(even) .story-card{grid-column:2;grid-row:1}
+            .story-item:nth-child(odd) .story-dot,.story-item:nth-child(even) .story-dot{grid-column:1;grid-row:1}
+            .story-item .story-space{display:none}
+            .gallery-grid{grid-template-columns:repeat(2,1fr);grid-auto-rows:200px}
+            .gallery-item.wide{grid-column:span 2}
+            .gallery-item.tall{grid-row:span 1}
+        }
+        @media(max-width:640px){
+            .nav-links{display:none;position:fixed;top:0;left:0;width:100%;height:100vh;background:var(--bg);flex-direction:column;align-items:center;justify-content:center;gap:24px;z-index:999}
+            .nav-links.open{display:flex}
+            .nav-links a{font-size:1rem}
+            .menu-btn{display:flex;z-index:1001}
+            .section{padding:80px 0}
+            .section-header{margin-bottom:48px}
+            .hero-ring{width:120px;height:120px;margin-bottom:28px}
+            .hero-ring::before{font-size:1.8rem}
+            .story-item{margin-bottom:48px}
+            .story-card{padding:28px 22px}
+            .story-img{height:140px}
+            .gallery-grid{grid-template-columns:1fr;grid-auto-rows:200px}
+            .gallery-item.wide{grid-column:span 1}
+            .counter-grid{gap:12px}
+            .counter-item{min-width:100px;padding:24px 16px}
+            .counter-sep{display:none}
+            .letter-card{padding:36px 28px}
+            .wishes-grid,.dates-grid,.reasons-grid{grid-template-columns:1fr}
+            .hero-deco-line{display:none}
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="petals-container" id="petalsContainer"></div>
+
+    <!-- 导航 -->
+    <nav class="nav" id="nav">
+        <div class="container">
+            <a href="#" class="nav-logo">我们的时光</a>
+            <ul class="nav-links" id="navLinks">
+                <li><a href="#story" onclick="closeMenu()">故事</a></li>
+                <li><a href="#gallery" onclick="closeMenu()">相册</a></li>
+                <li><a href="#counter" onclick="closeMenu()">时光</a></li>
+                <li><a href="#dates" onclick="closeMenu()">日子</a></li>
+                <li><a href="#reasons" onclick="closeMenu()">喜欢你</a></li>
+                <li><a href="#letter" onclick="closeMenu()">情书</a></li>
+                <li><a href="#playlist" onclick="closeMenu()">歌单</a></li>
+                <li><a href="#wishes" onclick="closeMenu()">心愿</a></li>
+            </ul>
+            <button class="menu-btn" id="menuBtn" aria-label="菜单" onclick="toggleMenu()">
+                <span></span><span></span><span></span>
+            </button>
+        </div>
+    </nav>
+
+    <!-- HERO -->
+    <section class="hero" id="hero">
+        <div class="hero-deco-line left"></div>
+        <div class="hero-deco-line right"></div>
+        <div class="hero-content">
+            <div class="hero-ring">
+                <div class="ring-orbit"></div>
+                <div class="ring-orbit2"></div>
+            </div>
+            <div class="hero-date">SINCE OCTOBER 16, 2024</div>
+            <div class="hero-names">严振辉 <span class="hero-amp">&</span> 管彤</div>
+            <h1 class="hero-title">与你共度的时光</h1>
+            <div class="hero-subtitle">执子之手 与子偕老</div>
+            <p class="hero-poem">
+                春水初生 春林初盛<br>
+                春风十里 不如你
+            </p>
+            <div class="hero-520-badge">
+                <span>♥</span> 2026.03.20 · 520 天纪念日 <span>♥</span>
+            </div>
+        </div>
+        <div class="hero-scroll">
+            <span>SCROLL</span>
+            <div class="scroll-line"></div>
+        </div>
+    </section>
+
+    <!-- 宣言 -->
+    <section class="manifesto">
+        <div class="container reveal">
+            <p class="manifesto-text">
+                遇见你之前 世界是<em>黑白</em>的<br>
+                遇见你之后 每一天都是<em>彩色</em>的<br>
+                从 2024 年的秋天开始<br>
+                振辉和管彤的故事 就是最好的<em>诗篇</em>
+            </p>
+            <div class="manifesto-sign">—— 严振辉 ♥ 管彤</div>
+        </div>
+    </section>
+
+    <!-- 故事 -->
+    <section class="section story-section" id="story">
+        <div class="container">
+            <div class="section-header reveal">
+                <div class="section-label">Our Story</div>
+                <h2 class="section-title">我们的故事</h2>
+                <div class="divider"></div>
+                <p class="section-desc">从相遇的那天起，每一个平凡的日子都变得闪闪发光。时光荏苒，唯爱不变。</p>
+            </div>
+            <div class="story-list">
+
+                <div class="story-item">
+                    <div class="story-card reveal-left">
+                        <div class="story-img img-1"><div class="img-placeholder">🌸</div></div>
+                        <span class="story-season">Early Autumn</span>
+                        <div class="story-date">2024 · 09 · 初</div>
+                        <h3 class="story-title">初遇 · 秋风起时</h3>
+                        <p class="story-text">九月，桂花的香气弥漫校园。人群中一个不经意的回眸，振辉第一次见到了管彤。她的笑容像秋日暖阳，从此振辉的世界多了一种颜色。那天的晚霞特别美，后来他才知道，是因为她也在看。</p>
+                    </div>
+                    <div class="story-dot"><div class="story-dot-inner"></div></div>
+                    <div class="story-space"></div>
+                </div>
+
+                <div class="story-item">
+                    <div class="story-space"></div>
+                    <div class="story-dot"><div class="story-dot-inner"></div></div>
+                    <div class="story-card reveal-right">
+                        <div class="story-img img-2"><div class="img-placeholder">☕</div></div>
+                        <span class="story-season">Golden October</span>
+                        <div class="story-date">2024 · 10 · 初</div>
+                        <h3 class="story-title">相知 · 咖啡与长谈</h3>
+                        <p class="story-text">鼓起勇气约管彤去喝咖啡，窗边的位子，两杯拿铁，聊了整整一个下午。从喜欢的电影到未来的梦想，从家乡的小吃到旅行的心愿。原来世界上真的有一个人，和你说着说着就笑了。</p>
+                    </div>
+                </div>
+
+                <div class="story-item">
+                    <div class="story-card reveal-left">
+                        <div class="story-img img-3"><div class="img-placeholder">💕</div></div>
+                        <span class="story-season">The Day</span>
+                        <div class="story-date">2024 · 10 · 16</div>
+                        <h3 class="story-title">在一起 · 最美的日子</h3>
+                        <p class="story-text">十月的夜晚，路灯把影子拉得很长。振辉低头说了一句"在一起吧"，声音轻得像落叶飘下。管彤红着脸点了点头，那一刻，心跳声比什么都响亮。这一天，成为了我们故事真正的起点。</p>
+                    </div>
+                    <div class="story-dot"><div class="story-dot-inner"></div></div>
+                    <div class="story-space"></div>
+                </div>
+
+                <div class="story-item">
+                    <div class="story-space"></div>
+                    <div class="story-dot"><div class="story-dot-inner"></div></div>
+                    <div class="story-card reveal-right">
+                        <div class="story-img img-4"><div class="img-placeholder">🎄</div></div>
+                        <span class="story-season">Christmas</span>
+                        <div class="story-date">2024 · 12 · 25</div>
+                        <h3 class="story-title">圣诞 · 第一个节日</h3>
+                        <p class="story-text">一起装饰了小小的圣诞树，交换了用心准备的礼物。管彤织的围巾虽然歪歪扭扭，但振辉说那是他收到过最温暖的礼物，围了一整个冬天都没舍得摘下来。</p>
+                    </div>
+                </div>
+
+                <div class="story-item">
+                    <div class="story-card reveal-left">
+                        <div class="story-img img-5"><div class="img-placeholder">❄️</div></div>
+                        <span class="story-season">New Year's Eve</span>
+                        <div class="story-date">2024 · 12 · 31</div>
+                        <h3 class="story-title">跨年 · 第一次倒数</h3>
+                        <p class="story-text">广场上人山人海，倒计时的呐喊声此起彼伏。零点钟声响起的那一刻，振辉在管彤耳边轻轻说了句"新年快乐"，然后在万千烟火中，偷偷亲了她的额头。</p>
+                    </div>
+                    <div class="story-dot"><div class="story-dot-inner"></div></div>
+                    <div class="story-space"></div>
+                </div>
+
+                <div class="story-item">
+                    <div class="story-space"></div>
+                    <div class="story-dot"><div class="story-dot-inner"></div></div>
+                    <div class="story-card reveal-right">
+                        <div class="story-img img-6"><div class="img-placeholder">🌹</div></div>
+                        <span class="story-season">Valentine's Day</span>
+                        <div class="story-date">2025 · 02 · 14</div>
+                        <h3 class="story-title">情人节 · 满满的心意</h3>
+                        <p class="story-text">振辉提前一个月偷偷准备，手工做了一本"我们的100天"相册。管彤翻着翻着就哭了，每一页都是他们在一起的点点滴滴。振辉手忙脚乱地擦眼泪，心里却乐开了花。</p>
+                    </div>
+                </div>
+
+                <div class="story-item">
+                    <div class="story-card reveal-left">
+                        <div class="story-img img-7"><div class="img-placeholder">🌸</div></div>
+                        <span class="story-season">Spring</span>
+                        <div class="story-date">2025 · 03 · 20</div>
+                        <h3 class="story-title">春日 · 樱花树下</h3>
+                        <p class="story-text">满树樱花纷纷扬扬，像粉色的雪。管彤在树下转圈，振辉偷偷拍下了那一刻。那张照片至今还设为手机壁纸，每次看到都会忍不住微笑。</p>
+                    </div>
+                    <div class="story-dot"><div class="story-dot-inner"></div></div>
+                    <div class="story-space"></div>
+                </div>
+
+                <div class="story-item">
+                    <div class="story-space"></div>
+                    <div class="story-dot"><div class="story-dot-inner"></div></div>
+                    <div class="story-card reveal-right">
+                        <div class="story-img img-8"><div class="img-placeholder">✈️</div></div>
+                        <span class="story-season">Summer</span>
+                        <div class="story-date">2025 · 07 · 15</div>
+                        <h3 class="story-title">旅途 · 第一次远行</h3>
+                        <p class="story-text">说走就走的海边之旅，凌晨四点起来看日出，踩着沙滩追逐浪花。管彤说要把每一个日出都存起来，振辉说以后要带她看遍全世界的日出。</p>
+                    </div>
+                </div>
+
+                <div class="story-item">
+                    <div class="story-card reveal-left">
+                        <div class="story-img img-9"><div class="img-placeholder">🎂</div></div>
+                        <span class="story-season">Anniversary</span>
+                        <div class="story-date">2025 · 10 · 16</div>
+                        <h3 class="story-title">一周年 · 周年快乐</h3>
+                        <p class="story-text">振辉偷偷准备了一个月，亲手做了一个不太好看的蛋糕，但管彤吃得眼泪汪汪。蜡烛前许下的愿望，彼此都知道——愿年年有今日，岁岁有今朝。</p>
+                    </div>
+                    <div class="story-dot"><div class="story-dot-inner"></div></div>
+                    <div class="story-space"></div>
+                </div>
+
+                <div class="story-item">
+                    <div class="story-space"></div>
+                    <div class="story-dot"><div class="story-dot-inner"></div></div>
+                    <div class="story-card reveal-right">
+                        <div class="story-img img-1"><div class="img-placeholder">🌟</div></div>
+                        <span class="story-season">520 Days</span>
+                        <div class="story-date">2026 · 03 · 20</div>
+                        <h3 class="story-title">520 天 · 我爱你</h3>
+                        <p class="story-text">520 天，不多不少，刚好够我们把喜欢酿成了爱。从初遇到如今，每一天都是礼物。振辉想对管彤说：谢谢你出现在我的生命里，520 天快乐，未来的每一个 520 天，我都要和你一起度过。</p>
+                    </div>
+                </div>
+
+                <div class="story-item">
+                    <div class="story-card reveal-left">
+                        <div class="story-img img-2"><div class="img-placeholder">🌈</div></div>
+                        <span class="story-season">Forever</span>
+                        <div class="story-date">未来 · 永远</div>
+                        <h3 class="story-title">未来 · 未完待续</h3>
+                        <p class="story-text">还有很多地方没去，很多美食没尝，很多故事等着我们去书写。未来的每一天，振辉都想和管彤一起度过。我们的故事，永远未完待续。</p>
+                    </div>
+                    <div class="story-dot"><div class="story-dot-inner"></div></div>
+                    <div class="story-space"></div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- 画廊 -->
+    <section class="section gallery-section" id="gallery">
+        <div class="container">
+            <div class="section-header reveal">
+                <div class="section-label">Gallery</div>
+                <h2 class="section-title">美好瞬间</h2>
+                <div class="divider"></div>
+                <p class="section-desc">每一个按下快门的瞬间，都是想永远留住的时光。时光会走远，照片不会。</p>
+            </div>
+            <div class="gallery-tabs reveal">
+                <button class="gallery-tab active">全部</button>
+                <button class="gallery-tab">旅行</button>
+                <button class="gallery-tab">日常</button>
+                <button class="gallery-tab">节日</button>
+                <button class="gallery-tab">美食</button>
+            </div>
+            <div class="gallery-grid">
+                <div class="gallery-item tall reveal"><div class="gallery-img g1"><div class="ph">🌅</div></div><div class="gallery-overlay"><div class="gallery-caption">海边的日出</div><div class="gallery-date-sm">2025.07.18</div></div></div>
+                <div class="gallery-item reveal d1"><div class="gallery-img g2"><div class="ph">🌿</div></div><div class="gallery-overlay"><div class="gallery-caption">公园的午后</div><div class="gallery-date-sm">2025.04.02</div></div></div>
+                <div class="gallery-item reveal d2"><div class="gallery-img g3"><div class="ph">🎂</div></div><div class="gallery-overlay"><div class="gallery-caption">生日快乐</div><div class="gallery-date-sm">2025.10.05</div></div></div>
+                <div class="gallery-item reveal d3"><div class="gallery-img g4"><div class="ph">🍜</div></div><div class="gallery-overlay"><div class="gallery-caption">一起下厨</div><div class="gallery-date-sm">2025.01.20</div></div></div>
+                <div class="gallery-item wide reveal"><div class="gallery-img g5"><div class="ph">🏔️</div></div><div class="gallery-overlay"><div class="gallery-caption">山顶的风</div><div class="gallery-date-sm">2025.10.06</div></div></div>
+                <div class="gallery-item reveal d1"><div class="gallery-img g6"><div class="ph">🎄</div></div><div class="gallery-overlay"><div class="gallery-caption">圣诞快乐</div><div class="gallery-date-sm">2024.12.25</div></div></div>
+                <div class="gallery-item reveal d2"><div class="gallery-img g7"><div class="ph">📖</div></div><div class="gallery-overlay"><div class="gallery-caption">图书馆自习</div><div class="gallery-date-sm">2025.03.10</div></div></div>
+                <div class="gallery-item tall reveal d3"><div class="gallery-img g8"><div class="ph">🌊</div></div><div class="gallery-overlay"><div class="gallery-caption">浪花与你</div><div class="gallery-date-sm">2025.07.16</div></div></div>
+                <div class="gallery-item reveal"><div class="gallery-img g9"><div class="ph">🌸</div></div><div class="gallery-overlay"><div class="gallery-caption">樱花树下</div><div class="gallery-date-sm">2025.03.20</div></div></div>
+                <div class="gallery-item reveal d1"><div class="gallery-img g10"><div class="ph">🎨</div></div><div class="gallery-overlay"><div class="gallery-caption">一起画画</div><div class="gallery-date-sm">2025.04.05</div></div></div>
+                <div class="gallery-item wide reveal d2"><div class="gallery-img g11"><div class="ph">🌇</div></div><div class="gallery-overlay"><div class="gallery-caption">傍晚的归途</div><div class="gallery-date-sm">2025.05.01</div></div></div>
+                <div class="gallery-item reveal"><div class="gallery-img g12"><div class="ph">🎆</div></div><div class="gallery-overlay"><div class="gallery-caption">跨年夜</div><div class="gallery-date-sm">2024.12.31</div></div></div>
+                <div class="gallery-item reveal d1"><div class="gallery-img g13"><div class="ph">🌹</div></div><div class="gallery-overlay"><div class="gallery-caption">情人节</div><div class="gallery-date-sm">2025.02.14</div></div></div>
+                <div class="gallery-item reveal d2"><div class="gallery-img g14"><div class="ph">☕</div></div><div class="gallery-overlay"><div class="gallery-caption">那家咖啡馆</div><div class="gallery-date-sm">2024.10.02</div></div></div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 计数器 -->
+    <section class="counter-section" id="counter">
+        <div class="container">
+            <div class="section-header reveal">
+                <div class="section-label">Together · 520</div>
+                <h2 class="section-title">我们在一起的时光</h2>
+                <p class="section-desc">从 2024 年 10 月 16 日起，每一分每一秒都算数。520 = 我爱你</p>
+            </div>
+            <div class="counter-grid reveal d1">
+                <div class="counter-item"><div class="counter-number" data-target="days">0</div><div class="counter-unit">天 Days</div></div>
+                <div class="counter-sep">:</div>
+                <div class="counter-item"><div class="counter-number" data-target="hours">00</div><div class="counter-unit">时 Hours</div></div>
+                <div class="counter-sep">:</div>
+                <div class="counter-item"><div class="counter-number" data-target="minutes">00</div><div class="counter-unit">分 Minutes</div></div>
+                <div class="counter-sep">:</div>
+                <div class="counter-item"><div class="counter-number" data-target="seconds">00</div><div class="counter-unit">秒 Seconds</div></div>
+            </div>
+            <div class="counter-quote reveal d2">"520 天，不多不少，刚好够把喜欢酿成爱"</div>
+            <div class="counter-520-note reveal d3">2026.03.20 = 520 天纪念日 ♥ 五二零快乐</div>
+        </div>
+    </section>
+
+    <!-- 重要日子 -->
+    <section class="section dates-section" id="dates">
+        <div class="container">
+            <div class="section-header reveal">
+                <div class="section-label">Important Days</div>
+                <h2 class="section-title">属于我们的日子</h2>
+                <div class="divider"></div>
+                <p class="section-desc">每一个值得纪念的日子，都是爱的刻度。</p>
+            </div>
+            <div class="dates-grid">
+                <div class="date-card reveal"><span class="date-emoji">💕</span><div class="date-name">在一起纪念日</div><div class="date-day">2024 · 10 · 16</div><div class="date-note">这一天，振辉和管彤正式在一起了，从此世界都亮了。</div></div>
+                <div class="date-card reveal d1"><span class="date-emoji">♥</span><div class="date-name">520 天纪念日</div><div class="date-day">2026 · 03 · 20</div><div class="date-note">520 天 = 我爱你。这是我们在一起的第 520 天，最浪漫的数字。</div></div>
+                <div class="date-card reveal d2"><span class="date-emoji">👦</span><div class="date-name">振辉的生日</div><div class="date-day">10 · 05</div><div class="date-note">2005 年 10 月 5 日，天秤座的你，温暖又有担当。</div></div>
+                <div class="date-card reveal d3"><span class="date-emoji">👧</span><div class="date-name">管彤的生日</div><div class="date-day">09 · 28</div><div class="date-note">2006 年 9 月 28 日，天秤座的你，聪明又可爱。</div></div>
+                <div class="date-card reveal d4"><span class="date-emoji">🌸</span><div class="date-name">初次相遇</div><div class="date-day">2024 · 09</div><div class="date-note">那个桂花飘香的九月，命运悄悄写好了故事的开头。</div></div>
+                <div class="date-card reveal d5"><span class="date-emoji">🌍</span><div class="date-name">第一次旅行</div><div class="date-day">2025 · 07 · 15</div><div class="date-note">和你一起看过的风景，都是这世上最美的风景。</div></div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 喜欢你的理由 -->
+    <section class="section reasons-section" id="reasons">
+        <div class="container">
+            <div class="section-header reveal">
+                <div class="section-label">Reasons</div>
+                <h2 class="section-title">喜欢你的理由</h2>
+                <div class="divider"></div>
+                <p class="section-desc">喜欢你这件事，有一千个理由，每一个都是真心话。</p>
+            </div>
+            <div class="reasons-grid">
+                <div class="reason-card reveal"><div class="reason-num">01</div><div class="reason-content"><div class="reason-title">你的笑容</div><div class="reason-text">管彤笑起来的样子，是振辉见过最美的风景。</div></div></div>
+                <div class="reason-card reveal d1"><div class="reason-num">02</div><div class="reason-content"><div class="reason-title">你的温柔</div><div class="reason-text">每次我沮丧的时候，你总是第一个给我拥抱的人。</div></div></div>
+                <div class="reason-card reveal d2"><div class="reason-num">03</div><div class="reason-content"><div class="reason-title">你的认真</div><div class="reason-text">看你专注做一件事的样子，真的很迷人。</div></div></div>
+                <div class="reason-card reveal"><div class="reason-num">04</div><div class="reason-content"><div class="reason-title">你的小任性</div><div class="reason-text">偶尔的小脾气，让我觉得被你需要着，很幸福。</div></div></div>
+                <div class="reason-card reveal d1"><div class="reason-num">05</div><div class="reason-content"><div class="reason-title">你的陪伴</div><div class="reason-text">不管多晚，你都会等我，给我留一盏灯。</div></div></div>
+                <div class="reason-card reveal d2"><div class="reason-num">06</div><div class="reason-content"><div class="reason-title">和你在一起的日常</div><div class="reason-text">哪怕只是一起吃饭散步，都是我最开心的时光。</div></div></div>
+                <div class="reason-card reveal"><div class="reason-num">07</div><div class="reason-content"><div class="reason-title">你的善良</div><div class="reason-text">对每个人都那么好的你，让我想加倍对你好。</div></div></div>
+                <div class="reason-card reveal d1"><div class="reason-num">08</div><div class="reason-content"><div class="reason-title">你是你</div><div class="reason-text">不需要任何理由，仅仅因为你是管彤，就足够了。</div></div></div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 情书 -->
+    <section class="section letter-section" id="letter">
+        <div class="container">
+            <div class="section-header reveal">
+                <div class="section-label">Letters</div>
+                <h2 class="section-title">写给你的话</h2>
+                <div class="divider"></div>
+                <p class="section-desc">有些话，说出来太轻，写下来刚好。放在时光的信封里，越久越珍贵。</p>
+            </div>
+            <div class="letter-wrapper">
+                <div class="letter-card letter-from-him reveal-left">
+                    <div class="letter-seal">💌</div>
+                    <div class="letter-to">TO · 管彤</div>
+                    <div class="letter-body">
+                        管彤：<br><br>
+                        520 天了。你知道吗，从在一起那天起，我就在心里默默数着日子。<br><br>
+                        谢谢你愿意陪一个有点笨拙的我走过这些日子。谢谢你在我加班的深夜等我回家，谢谢你在我沮丧的时候给我力量，谢谢你在我犯错的时候选择原谅。<br><br>
+                        我不太会说漂亮话，但我想让你知道：遇见你是我这辈子最幸运的事。往后的日子，不管是 520 天还是 5200 天，我都想牵着你的手走下去。<br><br>
+                        520 天快乐，我爱你。
+                    </div>
+                    <div class="letter-sign">—— 振辉 ♡</div>
+                </div>
+                <div class="letter-card letter-from-her reveal-right d2">
+                    <div class="letter-seal">💌</div>
+                    <div class="letter-to">TO · 严振辉</div>
+                    <div class="letter-body">
+                        振辉：<br><br>
+                        时间过得好快，一转眼我们都 520 天了。回头看这些日子，每一天都值得珍藏。<br><br>
+                        谢谢你总是记得我随口说的每一句话，谢谢你在我难过的时候笨拙地逗我笑，谢谢你给了我满满的安全感。虽然你有时候傻傻的，但那个为我手忙脚乱的你，是我最想守护的人。<br><br>
+                        未来的路很长，我想和你一起慢慢走。看遍世间风景，尝遍人间美味，然后在每个日落时分，和你一起回家。<br><br>
+                        520 天快乐，我也爱你，比昨天多一点。
+                    </div>
+                    <div class="letter-sign">—— 管彤 ♡</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 歌单 -->
+    <section class="section playlist-section" id="playlist">
+        <div class="container">
+            <div class="section-header reveal">
+                <div class="section-label">Our Playlist</div>
+                <h2 class="section-title">属于我们的歌</h2>
+                <div class="divider" style="background:linear-gradient(90deg,var(--accent-light),var(--gold-light))"></div>
+                <p class="section-desc">每一首歌都藏着一段记忆，旋律响起时，时光倒流。</p>
+            </div>
+            <div class="playlist-grid">
+                <div class="song-card reveal"><div class="song-num">01</div><div class="song-cover sc1">🎵</div><div class="song-info"><div class="song-name">告白气球</div><div class="song-artist">周杰伦</div><div class="song-note">第一次一起听的歌</div></div></div>
+                <div class="song-card reveal d1"><div class="song-num">02</div><div class="song-cover sc2">🎵</div><div class="song-info"><div class="song-name">小幸运</div><div class="song-artist">田馥甄</div><div class="song-note">遇见你是最美的意外</div></div></div>
+                <div class="song-card reveal d2"><div class="song-num">03</div><div class="song-cover sc3">🎵</div><div class="song-info"><div class="song-name">晴天</div><div class="song-artist">周杰伦</div><div class="song-note">你的笑容就是晴天</div></div></div>
+                <div class="song-card reveal d3"><div class="song-num">04</div><div class="song-cover sc4">🎵</div><div class="song-info"><div class="song-name">往后余生</div><div class="song-artist">马良</div><div class="song-note">往后余生 风雪是你</div></div></div>
+                <div class="song-card reveal"><div class="song-num">05</div><div class="song-cover sc5">🎵</div><div class="song-info"><div class="song-name">想见你想见你想见你</div><div class="song-artist">八三夭</div><div class="song-note">想你时单曲循环</div></div></div>
+                <div class="song-card reveal d1"><div class="song-num">06</div><div class="song-cover sc6">🎵</div><div class="song-info"><div class="song-name">好想好想</div><div class="song-artist">古巨基</div><div class="song-note">KTV 必点合唱曲</div></div></div>
+                <div class="song-card reveal d2"><div class="song-num">07</div><div class="song-cover sc7">🎵</div><div class="song-info"><div class="song-name">稳稳的幸福</div><div class="song-artist">陈奕迅</div><div class="song-note">这就是我们的日常</div></div></div>
+                <div class="song-card reveal d3"><div class="song-num">08</div><div class="song-cover sc8">🎵</div><div class="song-info"><div class="song-name">简单爱</div><div class="song-artist">周杰伦</div><div class="song-note">简单的爱最长久</div></div></div>
+                <div class="song-card reveal"><div class="song-num">09</div><div class="song-cover sc9">🎵</div><div class="song-info"><div class="song-name">最重要的小事</div><div class="song-artist">五月天</div><div class="song-note">和你的每件小事都重要</div></div></div>
+                <div class="song-card reveal d1"><div class="song-num">10</div><div class="song-cover sc10">🎵</div><div class="song-info"><div class="song-name">我喜欢上你时的内心活动</div><div class="song-artist">陈绮贞</div><div class="song-note">喜欢你的每一天</div></div></div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 心愿 -->
+    <section class="section wishes-section" id="wishes">
+        <div class="container">
+            <div class="section-header reveal">
+                <div class="section-label">Bucket List</div>
+                <h2 class="section-title">我们的心愿清单</h2>
+                <div class="divider"></div>
+                <p class="section-desc">把想做的事写下来，一个个去实现。点击可以标记已完成 ♥</p>
+            </div>
+            <div class="wishes-grid">
+                <div class="wish-card done reveal"><div class="wish-check"></div><div><div class="wish-emoji">🌅</div><div class="wish-text">一起看一次海边日出</div></div></div>
+                <div class="wish-card done reveal d1"><div class="wish-check"></div><div><div class="wish-emoji">🌸</div><div class="wish-text">一起去看樱花</div></div></div>
+                <div class="wish-card done reveal d2"><div class="wish-check"></div><div><div class="wish-emoji">🎂</div><div class="wish-text">为对方亲手做一次蛋糕</div></div></div>
+                <div class="wish-card done reveal d3"><div class="wish-check"></div><div><div class="wish-emoji">🎄</div><div class="wish-text">一起过圣诞节</div></div></div>
+                <div class="wish-card done reveal"><div class="wish-check"></div><div><div class="wish-emoji">🎆</div><div class="wish-text">一起跨年倒数</div></div></div>
+                <div class="wish-card reveal d1"><div class="wish-check"></div><div><div class="wish-emoji">✈️</div><div class="wish-text">一起去一次日本旅行</div></div></div>
+                <div class="wish-card reveal d2"><div class="wish-check"></div><div><div class="wish-emoji">📸</div><div class="wish-text">拍一套情侣写真</div></div></div>
+                <div class="wish-card reveal d3"><div class="wish-check"></div><div><div class="wish-emoji">🎬</div><div class="wish-text">一起看一场午夜电影</div></div></div>
+                <div class="wish-card reveal"><div class="wish-check"></div><div><div class="wish-emoji">🏠</div><div class="wish-text">拥有一个自己的小窝</div></div></div>
+                <div class="wish-card reveal d1"><div class="wish-check"></div><div><div class="wish-emoji">🌌</div><div class="wish-text">一起看一次星空银河</div></div></div>
+                <div class="wish-card reveal d2"><div class="wish-check"></div><div><div class="wish-emoji">⛷️</div><div class="wish-text">一起去滑雪</div></div></div>
+                <div class="wish-card reveal d3"><div class="wish-check"></div><div><div class="wish-emoji">🎢</div><div class="wish-text">一起坐过山车</div></div></div>
+                <div class="wish-card reveal"><div class="wish-check"></div><div><div class="wish-emoji">🌍</div><div class="wish-text">环游世界每一个角落</div></div></div>
+                <div class="wish-card reveal d1"><div class="wish-check"></div><div><div class="wish-emoji">🎵</div><div class="wish-text">一起去看一场演唱会</div></div></div>
+                <div class="wish-card reveal d2"><div class="wish-check"></div><div><div class="wish-emoji">👴👵</div><div class="wish-text">一起慢慢变老</div></div></div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 尾声 -->
+    <section class="ending-section">
+        <div class="container reveal">
+            <div class="ending-heart">♥</div>
+            <div class="ending-names">严振辉 & 管彤</div>
+            <h2 class="ending-title">520 天快乐 余生很长 感谢有你</h2>
+            <p class="ending-text">愿我们永远保持热爱，奔赴下一场山海</p>
+            <div class="ending-poem">
+                两情若是久长时<br>
+                又岂在朝朝暮暮<br>
+                但若是能朝朝暮暮<br>
+                那便是最好的事了
+            </div>
+        </div>
+    </section>
+
+    <footer class="footer">
+        <div class="container"><p>Made with ♥ by 严振辉 & 管彤 &middot; 2024.10.16 — Forever &middot; 520 天快乐</p></div>
+    </footer>
+
+    <button class="back-to-top" id="backToTop" aria-label="回到顶部" onclick="scrollToTop()">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 15l-6-6-6 6"/></svg>
+    </button>
+
+    <script>
+        /* 花瓣 */
+        (function(){const c=document.getElementById('petalsContainer');const colors=['#f4c2c2','#f8d7da','#fce4ec','#f9e0d0','#f0c4ca','#ffe0e0','#f5d6d6','#fde2e4'];for(let i=0;i<50;i++){const p=document.createElement('div');p.classList.add('petal');const s=Math.random()*12+6;const l=Math.random()*100;const dr=(Math.random()-.5)*250;const sp=Math.random()*720-360;const du=Math.random()*10+8;const de=Math.random()*18;const co=colors[Math.floor(Math.random()*colors.length)];Object.assign(p.style,{width:s+'px',height:s*.65+'px',left:l+'%',background:co,'--drift':dr+'px','--spin':sp+'deg',animation:`petalFall ${du}s ${de}s linear infinite`});c.appendChild(p)}})();
+
+        /* 导航 */
+        const nav=document.getElementById('nav');
+        window.addEventListener('scroll',()=>{nav.classList.toggle('scrolled',window.scrollY>60)},{passive:true});
+
+        /* 菜单 */
+        const menuBtn=document.getElementById('menuBtn');const navLinks=document.getElementById('navLinks');
+        function toggleMenu(){menuBtn.classList.toggle('active');navLinks.classList.toggle('open');document.body.style.overflow=navLinks.classList.contains('open')?'hidden':''}
+        function closeMenu(){menuBtn.classList.remove('active');navLinks.classList.remove('open');document.body.style.overflow=''}
+
+        /* 滚动入场 */
+        const obs=new IntersectionObserver(entries=>{entries.forEach(e=>{if(e.isIntersecting){e.target.classList.add('visible');obs.unobserve(e.target)}})},{threshold:.08,rootMargin:'0px 0px -30px 0px'});
+        document.querySelectorAll('.reveal,.reveal-left,.reveal-right,.reveal-scale').forEach(el=>obs.observe(el));
+
+        /* 回到顶部 */
+        const btt=document.getElementById('backToTop');
+        window.addEventListener('scroll',()=>{btt.classList.toggle('show',window.scrollY>500)},{passive:true});
+        function scrollToTop(){window.scrollTo({top:0,behavior:'smooth'})}
+
+        /* 平滑锚点 */
+        document.querySelectorAll('a[href^="#"]').forEach(a=>{a.addEventListener('click',function(e){const id=this.getAttribute('href');if(id==='#')return;const el=document.querySelector(id);if(el){e.preventDefault();window.scrollTo({top:el.offsetTop-70,behavior:'smooth'})}})});
+
+        /* 计数器 — 在一起日期: 2024-10-16 */
+        (function(){
+            const start=new Date('2024-10-16T00:00:00');
+            const dE=document.querySelector('[data-target="days"]');
+            const hE=document.querySelector('[data-target="hours"]');
+            const mE=document.querySelector('[data-target="minutes"]');
+            const sE=document.querySelector('[data-target="seconds"]');
+            function upd(){
+                const diff=Date.now()-start;
+                dE.textContent=Math.floor(diff/864e5);
+                hE.textContent=String(Math.floor(diff/36e5%24)).padStart(2,'0');
+                mE.textContent=String(Math.floor(diff/6e4%60)).padStart(2,'0');
+                sE.textContent=String(Math.floor(diff/1e3%60)).padStart(2,'0');
+            }
+            upd();setInterval(upd,1000);
+        })();
+
+        /* 心愿点击 */
+        document.querySelectorAll('.wish-card').forEach(c=>{c.addEventListener('click',()=>c.classList.toggle('done'))});
+
+        /* 画廊标签 */
+        document.querySelectorAll('.gallery-tab').forEach(tab=>{tab.addEventListener('click',()=>{document.querySelectorAll('.gallery-tab').forEach(t=>t.classList.remove('active'));tab.classList.add('active')})});
+    </script>
+</body>
+</html>
